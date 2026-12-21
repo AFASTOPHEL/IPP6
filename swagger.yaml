@@ -1,0 +1,150 @@
+openapi: 3.0.3
+info:
+  title: Phone Contacts API
+  version: 1.0.0
+  description: REST API для управления телефонным справочником. Документация доступна через ReDoc и Swagger UI.
+servers:
+  - url: /
+tags:
+  - name: Contacts
+    description: Операции с контактами
+paths:
+  /api/contacts:
+    get:
+      tags: [Contacts]
+      summary: Получить все контакты
+      operationId: getContacts
+      responses:
+        '200':
+          description: Список контактов
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Contact'
+              example:
+                - id: 1
+                  name: Иван Иванов
+                  email: ivan@example.com
+                  phone: '+79991234567'
+                - id: 2
+                  name: Анна Смирнова
+                  email: anna@example.com
+                  phone: '+79997654321'
+    post:
+      tags: [Contacts]
+      summary: Создать контакт
+      operationId: createContact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactInput'
+      responses:
+        '201':
+          description: Контакт создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contact'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /api/contacts/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: Идентификатор контакта
+        schema:
+          type: integer
+          example: 1
+    get:
+      tags: [Contacts]
+      summary: Получить контакт по ID
+      operationId: getContact
+      responses:
+        '200':
+          description: Найденный контакт
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contact'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags: [Contacts]
+      summary: Обновить контакт
+      operationId: updateContact
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactInput'
+      responses:
+        '200':
+          description: Обновлённый контакт
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contact'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [Contacts]
+      summary: Удалить контакт
+      operationId: deleteContact
+      responses:
+        '204':
+          description: Контакт удалён
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  schemas:
+    ContactInput:
+      type: object
+      required: [name, email, phone]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          example: Пётр Петров
+        email:
+          type: string
+          format: email
+          example: petr@example.com
+        phone:
+          type: string
+          minLength: 1
+          example: '+79995554433'
+    Contact:
+      allOf:
+        - $ref: '#/components/schemas/ContactInput'
+        - type: object
+          required: [id]
+          properties:
+            id:
+              type: integer
+              example: 3
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+  responses:
+    BadRequest:
+      description: Некорректные данные
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Контакт не найден
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

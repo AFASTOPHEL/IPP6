@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phone Contacts API — ReDoc</title>
+  <style>body { margin: 0; } #status { font: 16px Arial, sans-serif; padding: 24px; }</style>
+</head>
+<body>
+  <div id="status">Загрузка документации ReDoc...</div>
+  <redoc spec-url="/swagger.yaml"></redoc>
+  <script>
+    function showError() {
+      document.getElementById('status').textContent = 'Не удалось загрузить ReDoc. Проверьте npm install и консоль браузера.';
+    }
+    window.addEventListener('load', function () {
+      if (!window.Redoc) { showError(); return; }
+      document.getElementById('status').remove();
+    });
+  </script>
+  <script src="/redoc.js" onerror="showError()"></script>
+</body>
+</html>

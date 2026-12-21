@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: practice-6-openapi
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start

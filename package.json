@@ -1,0 +1,19 @@
+{
+  "name": "practice-6-openapi",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "mock": "prism mock -p 4010 swagger.yaml"
+  },
+  "dependencies": {
+    "@stoplight/prism-cli": "^5.14.2",
+    "express": "^4.21.2",
+    "swagger-ui-express": "^5.0.1",
+    "yaml": "^2.7.0",
+    "redoc": "^2.5.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
